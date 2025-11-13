@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String   @unique
+  password   String?
+  role       String
+  phone      String?
+  avatarUrl  String?
+  createdAt  DateTime @default(now())
+  Student    Student?
+  Teacher    Teacher?
+  Parent     Parent?
+}
+
+model Student {
+  id           Int     @id @default(autoincrement())
+  user         User    @relation(fields: [userId], references: [id])
+  userId       Int     @unique
+  studentId    String? @unique
+  dob          DateTime?
+  admissionAt  DateTime?
+  classId      Int?
+  sectionId    Int?
+}
+
+model Teacher {
+  id         Int     @id @default(autoincrement())
+  user       User    @relation(fields: [userId], references: [id])
+  userId     Int     @unique
+  employeeId String? @unique
+}
+
+model Parent {
+  id       Int  @id @default(autoincrement())
+  user     User @relation(fields: [userId], references: [id])
+  userId   Int  @unique
+  childId  Int?
+}
+
+model Class {
+  id    Int     @id @default(autoincrement())
+  name  String
+  desc  String?
+  sections Section[]
+}
+
+model Section {
+  id      Int    @id @default(autoincrement())
+  name    String
+  classId Int
+  Class   Class  @relation(fields: [classId], references: [id])
+}
+
+model Subject {
+  id        Int     @id @default(autoincrement())
+  name      String
+  code      String?
+  teacherId Int?
+  Teacher   Teacher? @relation(fields: [teacherId], references: [id])
+}
+
+model Attendance {
+  id         Int      @id @default(autoincrement())
+  studentId  Int
+  date       DateTime
+  subjectId  Int?
+  present    Boolean
+  markedBy   Int?
+}
+
+model Exam {
+  id        Int      @id @default(autoincrement())
+  name      String
+  classId   Int?
+  fromDate  DateTime?
+  toDate    DateTime?
+}
+
+model Mark {
+  id         Int    @id @default(autoincrement())
+  examId     Int
+  studentId  Int
+  subjectId  Int
+  obtained   Float
+  maxMarks   Float
+}
+
+model Fee {
+  id         Int     @id @default(autoincrement())
+  studentId  Int
+  amount     Float
+  dueDate    DateTime?
+  status     String
+  txRef      String?
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  title     String
+  body      String
+  audience  String   // e.g., "all,students,teachers"
+  pinned    Boolean  @default(false)
+  createdBy Int?
+  createdAt DateTime @default(now())
+}
