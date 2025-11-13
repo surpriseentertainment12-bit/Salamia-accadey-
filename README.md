@@ -9,7 +9,8 @@ Quick start
 1. কপি করে .env ফাইল তৈরি করুন (.env.example ব্যবহার করে) এবং DATABASE_URL সেট করুন।
 2. npm install
 3. npx prisma migrate dev --name init
-4. npm run dev
+4. npm run seed
+5. npm run dev
 
 Main files
 - package.json, tsconfig.json
@@ -18,7 +19,6 @@ Main files
 - src/routes/auth.ts (register/login)
 - src/prisma.ts (Prisma client)
 
-Next actions (will do after your approval)
-- Complete CRUD endpoints (students, teachers, classes...)
+Next actions
 - Attendance, Exams, Marks endpoints
-- Add tests, Dockerfile, CI
+- Add Dockerfile, CI, and frontend scaffold
